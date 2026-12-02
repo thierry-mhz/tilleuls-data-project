@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "version": "2.0",
+    "projet": "Clinique des Tilleuls - jeu de données synthétique v2",
+    "graine_aleatoire": 20261130,
+    "avertissement": "Toutes les données sont synthétiques. Les effets décrits ci-dessous sont des hypothèses de simulation, pas des résultats réels et pas des objectifs de performance.",
+    "spoiler": "Ce fichier décrit la vérité cachée du scénario. À ouvrir APRÈS ta propre analyse."
+  },
+
+  "periode": {
+    "debut": "2024-01-01",
+    "fin": "2025-12-31",
+    "zone_scolaire": "C",
+    "source_vacances": "education.gouv.fr (calendriers scolaires 2023-2024, 2024-2025, 2025-2026), recoupé avec blogdumoderateur.com et digischool.fr. Reprise d'été = rentrée scolaire (2 sept. 2024, 1er sept. 2025), déduite."
+  },
+
+  "creneaux": {
+    "duree_min": 20,
+    "matin": {"debut_minute": 480, "nombre": 15},
+    "apres_midi": {"debut_minute": 840, "nombre": 11}
+  },
+
+  "cliniques": {
+    "Clinique_Tilleuls_Centre": {"effet_logit": 0.0, "date_debut_rappels_sms": "2025-03-03", "part_patients": 0.45},
+    "Clinique_Tilleuls_Nord":   {"effet_logit": 0.20, "date_debut_rappels_sms": null, "part_patients": 0.25},
+    "Clinique_Tilleuls_Sud":    {"effet_logit": -0.05, "date_debut_rappels_sms": "2025-06-02", "part_patients": 0.30}
+  },
+
+  "specialites": {
+    "Cardiologie": {
+      "remplissage_base": 0.93, "delai_moyen_jours": 32, "delai_max_jours": 90,
+      "effet_logit": -0.10, "effet_vacances_logit": 0.10, "part_nouveaux": 0.10,
+      "tarif_moyen_hypothese_eur": 60
+    },
+    "Dermatologie": {
+      "remplissage_base": 0.90, "delai_moyen_jours": 58, "delai_max_jours": 120,
+      "effet_logit": 0.15, "effet_vacances_logit": 0.10, "part_nouveaux": 0.22,
+      "tarif_moyen_hypothese_eur": 50
+    },
+    "Pediatrie": {
+      "remplissage_base": 0.88, "delai_moyen_jours": 9, "delai_max_jours": 45,
+      "effet_logit": 0.05, "effet_vacances_logit": 0.30, "part_nouveaux": 0.18,
+      "tarif_moyen_hypothese_eur": 35,
+      "facteur_mois": [1.10, 1.08, 1.02, 0.98, 0.95, 0.95, 0.85, 0.75, 1.05, 1.05, 1.10, 1.12]
+    }
+  },
+
+  "medecins": [
+    {"id": "MED-001", "clinique": "Clinique_Tilleuls_Centre", "specialite": "Cardiologie", "jours_matin": [1,2,3,4,5], "jours_apres_midi": [1,2,4]},
+    {"id": "MED-002", "clinique": "Clinique_Tilleuls_Centre", "specialite": "Cardiologie", "jours_matin": [1,3,5],     "jours_apres_midi": [2,4]},
+    {"id": "MED-003", "clinique": "Clinique_Tilleuls_Centre", "specialite": "Dermatologie","jours_matin": [1,2,3,4,5], "jours_apres_midi": [2,4]},
+    {"id": "MED-004", "clinique": "Clinique_Tilleuls_Centre", "specialite": "Pediatrie",   "jours_matin": [1,2,3,4,5], "jours_apres_midi": [1,3,5]},
+    {"id": "MED-005", "clinique": "Clinique_Tilleuls_Nord",   "specialite": "Cardiologie", "jours_matin": [1,2,4,5],   "jours_apres_midi": [2,4]},
+    {"id": "MED-006", "clinique": "Clinique_Tilleuls_Nord",   "specialite": "Dermatologie","jours_matin": [2,3,4],     "jours_apres_midi": [3]},
+    {"id": "MED-007", "clinique": "Clinique_Tilleuls_Nord",   "specialite": "Pediatrie",   "jours_matin": [1,2,3,4,5], "jours_apres_midi": [1,2]},
+    {"id": "MED-008", "clinique": "Clinique_Tilleuls_Sud",    "specialite": "Cardiologie", "jours_matin": [1,3,4,5],   "jours_apres_midi": [1,3]},
+    {"id": "MED-009", "clinique": "Clinique_Tilleuls_Sud",    "specialite": "Dermatologie","jours_matin": [1,2,5],     "jours_apres_midi": [1]},
+    {"id": "MED-010", "clinique": "Clinique_Tilleuls_Sud",    "specialite": "Pediatrie",   "jours_matin": [1,2,3,4,5], "jours_apres_midi": [2,4,5]}
+  ],
+
+  "conges_medecins": {
+    "bloc_ete_jours_ouvres": 10,
+    "bloc_court_jours_ouvres": 5,
+    "nb_blocs_courts_par_an": 2
+  },
+
+  "fermetures": [
+    {"clinique": "Clinique_Tilleuls_Nord", "date_debut": "2024-08-05", "date_fin": "2024-08-16", "motif": "Congés d'été"},
+    {"clinique": "Clinique_Tilleuls_Sud",  "date_debut": "2024-08-12", "date_fin": "2024-08-23", "motif": "Congés d'été"},
+    {"clinique": "TOUTES", "date_debut": "2024-05-10", "date_fin": "2024-05-10", "motif": "Pont de l'Ascension"},
+    {"clinique": "TOUTES", "date_debut": "2024-12-26", "date_fin": "2024-12-31", "motif": "Fermeture de fin d'année"},
+    {"clinique": "TOUTES", "date_debut": "2025-05-09", "date_fin": "2025-05-09", "motif": "Pont du 8 mai"},
+    {"clinique": "TOUTES", "date_debut": "2025-05-30", "date_fin": "2025-05-30", "motif": "Pont de l'Ascension"},
+    {"clinique": "Clinique_Tilleuls_Nord", "date_debut": "2025-08-04", "date_fin": "2025-08-14", "motif": "Congés d'été"},
+    {"clinique": "Clinique_Tilleuls_Sud",  "date_debut": "2025-08-11", "date_fin": "2025-08-22", "motif": "Congés d'été"},
+    {"clinique": "TOUTES", "date_debut": "2025-12-29", "date_fin": "2025-12-31", "motif": "Fermeture de fin d'année"}
+  ],
+
+  "vacances_scolaires_zone_c": [
+    ["2024-01-01", "2024-01-07", "Vacances de Noël 2023"],
+    ["2024-02-10", "2024-02-25", "Vacances d'hiver 2024"],
+    ["2024-04-06", "2024-04-21", "Vacances de printemps 2024"],
+    ["2024-07-06", "2024-09-01", "Vacances d'été 2024"],
+    ["2024-10-19", "2024-11-03", "Vacances de la Toussaint 2024"],
+    ["2024-12-21", "2025-01-05", "Vacances de Noël 2024"],
+    ["2025-02-15", "2025-03-02", "Vacances d'hiver 2025"],
+    ["2025-04-12", "2025-04-27", "Vacances de printemps 2025"],
+    ["2025-07-05", "2025-08-31", "Vacances d'été 2025"],
+    ["2025-10-18", "2025-11-02", "Vacances de la Toussaint 2025"],
+    ["2025-12-20", "2026-01-04", "Vacances de Noël 2025"]
+  ],
+
+  "demande": {
+    "croissance_2025": 1.04,
+    "facteur_jour_semaine": {"1": 1.03, "2": 1.00, "3": 0.97, "4": 1.00, "5": 0.95},
+    "facteur_mois": [1.03, 1.00, 1.02, 0.97, 0.95, 1.00, 0.90, 0.78, 1.05, 1.03, 1.02, 0.93],
+    "facteur_heure": {"8": 1.00, "9": 1.02, "10": 1.02, "11": 1.00, "12": 0.93, "14": 0.96, "15": 1.00, "16": 1.00, "17": 0.92},
+    "canal_reservation": {"EN_LIGNE": 0.42, "TELEPHONE": 0.43, "ACCUEIL": 0.15}
+  },
+
+  "patients": {
+    "nb_max": 60000,
+    "nb_existants_avant_2024": 6500,
+    "part_specialite_existants": {"Cardiologie": 0.30, "Dermatologie": 0.30, "Pediatrie": 0.40},
+    "part_clinique_principale": 0.88,
+    "poids_autre_clinique": 0.15,
+    "ecart_type_fragilite_logit": 0.70,
+    "ecart_type_poids_visite": 0.70,
+    "canal_contact": {"SMS": 0.78, "EMAIL": 0.14, "AUCUN": 0.08},
+    "tranches_age": ["0-17", "18-29", "30-49", "50-64", "65+"],
+    "age_par_specialite": {
+      "Cardiologie":  [0.00, 0.03, 0.15, 0.32, 0.50],
+      "Dermatologie": [0.12, 0.24, 0.28, 0.20, 0.16],
+      "Pediatrie":    [1.00, 0.00, 0.00, 0.00, 0.00]
+    },
+    "autres_specialites": {
+      "Cardiologie":  {"Dermatologie": [0.00, 0.10, 0.12, 0.14, 0.12]},
+      "Dermatologie": {"Cardiologie":  [0.00, 0.02, 0.04, 0.15, 0.30], "Pediatrie": [0.50, 0.00, 0.00, 0.00, 0.00]},
+      "Pediatrie":    {"Dermatologie": [0.06, 0.00, 0.00, 0.00, 0.00]}
+    }
+  },
+
+  "effets_absence": {
+    "_note": "Effets sur le log-odds (logit) de l'absence. Positif = plus d'absences. L'intercept est calibré automatiquement pour atteindre le taux cible de 2024.",
+    "taux_absence_cible_2024": 0.108,
+    "tendance_par_mois": 0.008,
+    "delai_jours": {"bornes_max": [1, 7, 14, 30, 60, 90], "effets": [-0.30, -0.15, 0.0, 0.10, 0.30, 0.55, 0.75]},
+    "jour_semaine": {"1": 0.20, "2": 0.0, "3": -0.02, "4": 0.0, "5": 0.15},
+    "heure": {"8": 0.15, "9": 0.0, "10": 0.0, "11": 0.05, "12": 0.10, "14": 0.25, "15": 0.0, "16": 0.0, "17": 0.15},
+    "mois": [0.0, 0.10, 0.0, 0.05, 0.05, -0.05, 0.10, 0.15, -0.05, 0.0, 0.10, 0.20],
+    "tranche_age": {"0-17": 0.05, "18-29": 0.45, "30-49": 0.15, "50-64": 0.0, "65+": -0.35},
+    "type_rdv": {"PREMIERE_CONSULTATION": 0.30, "SUIVI": 0.0},
+    "canal_reservation": {"EN_LIGNE": 0.18, "TELEPHONE": 0.0, "ACCUEIL": -0.30},
+    "rappel": {"SMS": -0.65, "EMAIL": -0.35, "AUCUN": 0.0}
+  },
+
+  "rappels": {
+    "delai_min_jours": 4,
+    "probabilite_envoi": 0.96,
+    "annulation_reactive": {"SMS": 0.04, "EMAIL": 0.02, "fenetre_minutes": [2881, 4320]}
+  },
+
+  "annulations": {
+    "patient": {
+      "base": 0.045, "par_jour_de_delai": 0.0016, "plafond_jours": 60,
+      "multiplicateur_age": {"0-17": 1.0, "18-29": 1.15, "30-49": 1.0, "50-64": 0.95, "65+": 0.90},
+      "part_tardive": 0.35, "moyenne_anticipee_heures": 120
+    },
+    "clinique": {
+      "proba_delai_2j_et_plus": 0.012, "proba_delai_court": 0.004,
+      "fenetre_minutes": [1440, 28800]
+    }
+  },
+
+  "reattribution": {
+    "patient_7j_ou_plus": 0.65, "patient_2_a_7j": 0.45, "patient_moins_2j": 0.12,
+    "clinique_7j_ou_plus": 0.30, "clinique_moins_7j": 0.10,
+    "beta_a": 1.3, "beta_b": 2.0
+  },
+
+  "evenements": [
+    {
+      "nom": "incident_informatique_sud", "type": "annulation_clinique",
+      "clinique": "Clinique_Tilleuls_Sud", "debut": "2025-01-20", "fin": "2025-01-21",
+      "proba": 0.70, "fenetre_minutes": [60, 1800], "reattribution": false
+    },
+    {
+      "nom": "absence_medecin_dermatologie_nord", "type": "annulation_clinique",
+      "id_medecin": "MED-006", "debut": "2025-04-07", "fin": "2025-04-18",
+      "proba": 0.85, "fenetre_minutes": [4320, 20160], "reattribution": false
+    },
+    {
+      "nom": "perturbation_transports_fictive", "type": "effet_absence",
+      "date": "2025-10-16", "effet_logit": 0.80
+    }
+  ],
+
+  "anomalies": {
+    "DOUBLON_EXACT": 0.0020,
+    "STATUT_MANQUANT": 0.0015,
+    "RESERVATION_APRES_RDV": 0.0008,
+    "STATUT_INCOHERENT_DATES": 0.0025,
+    "CLINIQUE_ORTHOGRAPHE": 0.0030,
+    "RDV_JOUR_FERME": 0.0005,
+    "ANNULATION_SUR_HONORE": 0.0010,
+    "FORMAT_ID_PATIENT": 0.0020,
+    "CONFLIT_PATIENT": 0.0005
+  }
+}

@@ -1,0 +1,13 @@
+# secrets
+.env
+# environnement Python
+.venv/
+__pycache__/
+*.pyc
+# données générées : on les régénère avec le script (graine fixe), on ne les versionne pas
+data/
+# dbt / dagster (plus tard)
+target/
+dbt_packages/
+logs/
+.dagster/
