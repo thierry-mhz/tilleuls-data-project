@@ -92,3 +92,16 @@ Ce que tu obtiens dans PostgreSQL (schéma `marts`) :
 
 Contrôle de non-régression : `select * from qualite.v1_non_regression;` doit afficher 27 010 / 2 770 / 2 353 / 1 413 / 339, 0,0930 et 0,1594.
 Les formules vivent à UN seul endroit : `macros/kpi.sql`.
+
+## Étape 4 : analyser les facteurs d'absence (Python)
+
+```
+pip install -r requirements.txt            # ajoute statsmodels, matplotlib, scipy
+. .\scripts\env.ps1
+cd dbt_tilleuls
+dbt run --select mart_analyse_rdv          # le mart reçoit l'identifiant patient (nouveau)
+cd ..
+python analyse\etape4_facteurs.py          # environ 1 minute
+```
+Les résultats arrivent dans `analyse\sorties\` : ouvre `rapport_etape4.md` (aperçu Markdown de VS Code : Ctrl+Maj+V) et les images `.png`.
+Ne regarde pas `parametres_simulation.json` ni `verite_terrain\` : on compare à l'étape 12.

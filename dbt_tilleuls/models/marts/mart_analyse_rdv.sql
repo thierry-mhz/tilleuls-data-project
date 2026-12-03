@@ -2,6 +2,8 @@
    dont l'issue est connue (honoré ou absent). #}
 select
     f.id_rendez_vous,
+    f.id_patient_fictif,
+    f.date_heure_rendez_vous,
     f.clinique,
     f.specialite,
     f.id_medecin,
