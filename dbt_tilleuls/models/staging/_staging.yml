@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_rdv_propre
+    description: "Rendez-vous nettoyés (doublons supprimés, écritures corrigées, règle des 48 h appliquée, lignes douteuses en quarantaine)."
+    columns:
+      - name: id_rendez_vous
+        data_tests: [unique, not_null]
+      - name: id_creneau
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_creneaux'), field: id_creneau}}
+      - name: id_patient_fictif
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_patient'), field: id_patient_fictif}}
+      - name: clinique
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('stg_clinique'), field: clinique}}
+      - name: specialite
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_specialite'), field: specialite}}
+      - name: id_medecin
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_medecin'), field: id_medecin}}
+      - name: statut
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [HONORE, ABSENT, ANNULE_PATIENT_TARDIF, ANNULE_PATIENT_ANTICIPE, ANNULE_CLINIQUE]
+      - name: canal_reservation
+        data_tests:
+          - accepted_values: {arguments: {values: [EN_LIGNE, TELEPHONE, ACCUEIL]}}
+      - name: type_rdv
+        data_tests:
+          - accepted_values: {arguments: {values: [PREMIERE_CONSULTATION, SUIVI]}}
+      - name: rappel_envoye
+        data_tests:
+          - accepted_values: {arguments: {values: [SMS, EMAIL, AUCUN]}}
+  - name: stg_clinique
+    columns:
+      - name: clinique
+        data_tests: [unique, not_null]
+  - name: stg_medecin
+    columns:
+      - name: id_medecin
+        data_tests: [unique, not_null]
+  - name: stg_creneaux
+    columns:
+      - name: id_creneau
+        data_tests: [unique, not_null]
+  - name: stg_patient
+    columns:
+      - name: id_patient_fictif
+        data_tests: [unique, not_null]

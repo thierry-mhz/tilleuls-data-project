@@ -1,0 +1,19 @@
+name: tilleuls
+version: "1.0.0"
+config-version: 2
+profile: tilleuls
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  tilleuls:
+    staging:
+      +schema: staging
+      +materialized: view
+    qualite:
+      +schema: qualite
+      +materialized: view

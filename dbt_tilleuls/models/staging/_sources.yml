@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Zone brute : les CSV copiés tels quels (tout en texte, rien corrigé)."
+    schema: raw
+    tables:
+      - name: fact_rendez_vous
+        description: "Rendez-vous bruts 2024-2025, avec anomalies. Les tests ci-dessous sont en 'warn' : ils MONTRENT le problème sans bloquer."
+        columns:
+          - name: id_rendez_vous
+            data_tests:
+              - unique:
+                  config: {severity: warn}
+          - name: statut
+            data_tests:
+              - not_null:
+                  config: {severity: warn}
+              - accepted_values:
+                  arguments:
+                    values: [HONORE, ABSENT, ANNULE_PATIENT_TARDIF, ANNULE_PATIENT_ANTICIPE, ANNULE_CLINIQUE]
+                  config: {severity: warn}
+          - name: clinique
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [Clinique_Tilleuls_Centre, Clinique_Tilleuls_Nord, Clinique_Tilleuls_Sud]
+                  config: {severity: warn}
+      - name: creneaux_ouverts
+      - name: dim_clinique
+      - name: dim_specialite
+      - name: dim_medecin
+      - name: dim_patient
+      - name: dim_calendrier
+      - name: fermetures_cliniques
+      - name: conges_medecins
+      - name: catalogue_anomalies
+        description: "Liste officielle des anomalies injectées : sert de corrigé pour mesurer le nettoyage."

@@ -9,6 +9,8 @@ generateur/   fabrique le jeu de données (graine fixe) et le contrôle  [contie
 data/         CSV générés (non versionnés, régénérables)
 ingestion/    chargement du brut dans PostgreSQL (étape 1)
 sql/          création de la base et des schémas
+dbt_tilleuls/ nettoyage et contrôles qualité avec dbt (étape 2)
+scripts/      petits utilitaires (env.ps1)
 ```
 
 ## Étapes 0-1 : du dépôt vide au brut dans PostgreSQL (Windows, PowerShell)
@@ -45,3 +47,23 @@ sql/          création de la base et des schémas
 ## Règles de la zone brute
 Toutes les colonnes sont en texte, rien n'est corrigé, les cases vides deviennent NULL, le script est rejouable.
 Les anomalies sont donc visibles dans la base (ex. 15 écritures différentes des 3 cliniques) : c'est le sujet de l'étape 2.
+
+## Étape 2 : nettoyer et mesurer la qualité avec dbt (PowerShell)
+
+```
+pip install -r requirements.txt        # ajoute dbt (si erreur : utilise Python 3.12 ou 3.13)
+. .\scripts\env.ps1                    # charge le mot de passe depuis .env (point + espace au début !)
+cd dbt_tilleuls
+dbt debug                              # doit finir par "All checks passed!"
+dbt build                              # construit les modèles ET lance les tests
+```
+Résultat attendu : `ERROR=0` et `WARN=5` (les 5 avertissements montrent les défauts du BRUT, c'est voulu).
+Puis regarde les résultats dans PostgreSQL :
+```sql
+select * from qualite.qualite_vs_catalogue;   -- bulletin de notes du nettoyage
+select * from qualite.bilan_nettoyage;        -- conservé / corrigé / rejeté / doublon
+select * from qualite.rdv_quarantaine limit 20;
+select count(*) from staging.stg_rdv_propre;  -- la table propre, prête pour l'étape 3
+```
+Principe : **corriger** quand on sait quoi faire (doublon, écriture de clinique, format d'identifiant, règle des 48 h) ;
+**mettre en quarantaine** quand on ne peut pas deviner (statut manquant, réservation après le rendez-vous, jour fermé, annulation sur un rendez-vous honoré, patient à deux endroits).

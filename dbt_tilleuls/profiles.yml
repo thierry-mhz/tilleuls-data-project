@@ -1,0 +1,14 @@
+# Lu automatiquement par dbt quand tu lances les commandes DEPUIS le dossier dbt_tilleuls.
+# Aucun secret ici : les réglages viennent des variables d'environnement (voir scripts/env.ps1).
+tilleuls:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'localhost') }}"
+      port: "{{ env_var('PGPORT', '5432') | as_number }}"
+      user: "{{ env_var('PGUSER', 'postgres') }}"
+      password: "{{ env_var('PGPASSWORD') }}"
+      dbname: "{{ env_var('PGDATABASE', 'tilleuls') }}"
+      schema: public
+      threads: 2
