@@ -5,7 +5,7 @@ Règles de la zone brute :
   - une table par fichier CSV, mêmes noms de colonnes ;
   - toutes les colonnes en texte (on ne "répare" rien : une date invalide doit rester visible) ;
   - une colonne _charge_le pour savoir quand la ligne est arrivée ;
-  - rejouable : on peut relancer le script, il recharge tout proprement.
+  - rejouable : on peut relancer le script à tout moment (même après dbt), il recharge tout proprement.
 Les cases vides des CSV deviennent NULL dans PostgreSQL.
 Le dossier data/verite_terrain/ n'est volontairement PAS chargé (spoiler).
 
@@ -27,10 +27,19 @@ def charger_fichier(cur, chemin: Path):
     table = chemin.stem
     with open(chemin, encoding="utf-8-sig", newline="") as f:
         colonnes = next(csv.reader(f))
-    cur.execute(sql.SQL("DROP TABLE IF EXISTS raw.{}").format(sql.Identifier(table)))
-    defs = [sql.SQL("{} text").format(sql.Identifier(c)) for c in colonnes]
-    defs.append(sql.SQL("_charge_le timestamptz NOT NULL DEFAULT now()"))
-    cur.execute(sql.SQL("CREATE TABLE raw.{} ({})").format(sql.Identifier(table), sql.SQL(", ").join(defs)))
+    cur.execute("""SELECT column_name FROM information_schema.columns
+                   WHERE table_schema = 'raw' AND table_name = %s AND column_name <> '_charge_le'
+                   ORDER BY ordinal_position""", (table,))
+    existantes = [r[0] for r in cur.fetchall()]
+    if existantes == colonnes:
+        # Même structure : on VIDE la table et on recharge. Les vues dbt qui la lisent restent en place.
+        cur.execute(sql.SQL("TRUNCATE raw.{}").format(sql.Identifier(table)))
+    else:
+        # Nouvelle table, ou structure changée : on (re)crée. CASCADE retire les vues dbt dépendantes (dbt les recrée).
+        cur.execute(sql.SQL("DROP TABLE IF EXISTS raw.{} CASCADE").format(sql.Identifier(table)))
+        defs = [sql.SQL("{} text").format(sql.Identifier(c)) for c in colonnes]
+        defs.append(sql.SQL("_charge_le timestamptz NOT NULL DEFAULT now()"))
+        cur.execute(sql.SQL("CREATE TABLE raw.{} ({})").format(sql.Identifier(table), sql.SQL(", ").join(defs)))
     commande = sql.SQL("COPY raw.{} ({}) FROM STDIN WITH (FORMAT csv, HEADER true)").format(
         sql.Identifier(table), sql.SQL(", ").join(sql.Identifier(c) for c in colonnes))
     with cur.copy(commande) as copie, open(chemin, "rb") as brut:

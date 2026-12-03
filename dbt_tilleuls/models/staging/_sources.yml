@@ -34,5 +34,7 @@ sources:
       - name: dim_calendrier
       - name: fermetures_cliniques
       - name: conges_medecins
+      - name: v1_rendez_vous
+        description: "Jeu d'essai v1 (optionnel) : sert uniquement au contrôle de non-régression des formules."
       - name: catalogue_anomalies
         description: "Liste officielle des anomalies injectées : sert de corrigé pour mesurer le nettoyage."

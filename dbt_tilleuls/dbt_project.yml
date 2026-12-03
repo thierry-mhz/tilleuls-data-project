@@ -17,3 +17,9 @@ models:
     qualite:
       +schema: qualite
       +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+    controles:
+      +schema: qualite
+      +materialized: view

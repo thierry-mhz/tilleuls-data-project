@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: fct_rendez_vous
+    description: "Un rendez-vous nettoyé par ligne, avec les indicateurs 0/1 des règles métier."
+    columns:
+      - name: id_rendez_vous
+        data_tests: [unique, not_null]
+      - name: id_creneau
+        data_tests:
+          - relationships: {arguments: {to: ref('fct_creneaux'), field: id_creneau}}
+      - name: id_patient_fictif
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_patient'), field: id_patient_fictif}}
+      - name: clinique
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_clinique'), field: clinique}}
+      - name: specialite
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_specialite'), field: specialite}}
+      - name: id_medecin
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_medecin'), field: id_medecin}}
+      - name: date_rdv
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_calendrier'), field: date}}
+      - name: tarif_moyen_hypothese_eur
+        data_tests: [not_null]
+  - name: fct_creneaux
+    description: "Un créneau ouvert par ligne : capacité et issue finale."
+    columns:
+      - name: id_creneau
+        data_tests: [unique, not_null]
+      - name: issue_finale
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [HONORE, ABSENT, ANNULE_SANS_REATTRIBUTION, A_VERIFIER, NON_RESERVE]
+  - name: dim_clinique
+    columns:
+      - name: clinique
+        data_tests: [unique, not_null]
+  - name: dim_specialite
+    columns:
+      - name: specialite
+        data_tests: [unique, not_null]
+  - name: dim_medecin
+    columns:
+      - name: id_medecin
+        data_tests: [unique, not_null]
+  - name: dim_patient
+    columns:
+      - name: id_patient_fictif
+        data_tests: [unique, not_null]
+  - name: dim_calendrier
+    columns:
+      - name: date
+        data_tests: [unique, not_null]
+  - name: kpi_mensuel
+    description: "KPI par mois x clinique x spécialité (source des visuels Power BI et des contrôles)."

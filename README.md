@@ -67,3 +67,28 @@ select count(*) from staging.stg_rdv_propre;  -- la table propre, prête pour l'
 ```
 Principe : **corriger** quand on sait quoi faire (doublon, écriture de clinique, format d'identifiant, règle des 48 h) ;
 **mettre en quarantaine** quand on ne peut pas deviner (statut manquant, réservation après le rendez-vous, jour fermé, annulation sur un rendez-vous honoré, patient à deux endroits).
+
+## Étape 3 : règles métier et modèle en étoile (marts)
+
+Une seule fois : copie ton fichier v1 dans `data\v1_rendez_vous.csv`, puis recharge le brut.
+```
+Copy-Item C:\chemin\vers\donnees_essai_rendez_vous_2025.csv data\v1_rendez_vous.csv
+python ingestion\charger_raw.py
+. .\scripts\env.ps1
+cd dbt_tilleuls
+dbt build
+```
+Résultat attendu : `ERROR=0` et `WARN=5`. Sans le fichier v1 : `dbt build --exclude tag:v1`.
+
+Ce que tu obtiens dans PostgreSQL (schéma `marts`) :
+
+| Table | Rôle |
+|---|---|
+| `fct_rendez_vous` | 1 ligne par rendez-vous propre ; indicateurs 0/1 (honoré, absent, tardif, perdu, réattribué, perdu net) et recette perdue (hypothèse) |
+| `fct_creneaux` | 1 ligne par créneau ouvert ; issue finale (honoré, absent, annulé sans réattribution, non réservé, à vérifier) |
+| `dim_clinique`, `dim_specialite`, `dim_medecin`, `dim_patient`, `dim_calendrier` | les axes d'analyse |
+| `kpi_mensuel` | KPI par mois x clinique x spécialité (source du futur Power BI) |
+| `mart_analyse_rdv` | table à plat pour l'analyse statistique (étape 4) |
+
+Contrôle de non-régression : `select * from qualite.v1_non_regression;` doit afficher 27 010 / 2 770 / 2 353 / 1 413 / 339, 0,0930 et 0,1594.
+Les formules vivent à UN seul endroit : `macros/kpi.sql`.
