@@ -64,7 +64,8 @@ chi2 = de combien le modèle se dégrade si on retire le facteur ; plus il est g
 | 14 | Tendance dans le temps (mois écoulés) | 1 | 0.3 | 0.6137 |
 
 ### Odds ratios du modèle
-Lecture : 1,30 = 30 % de cotes d'absence en plus que la modalité de référence, à autres facteurs égaux ; 0,70 = 30 % en moins.
+Lecture : 1,30 = 30 % de cotes d'absence en plus que la modalité de référence, à autres facteurs égaux 
+; 0,70 = 30 % en moins.
 | facteur | modalite | reference | odds_ratio | ic95_bas | ic95_haut | p_value |
 |---|---|---|---|---|---|---|
 | Délai de réservation | 0-1 j | 8-14 j | 0.73 | 0.66 | 0.82 | 1.575e-08 |
