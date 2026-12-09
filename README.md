@@ -105,3 +105,13 @@ python analyse\etape4_facteurs.py          # environ 1 minute
 ```
 Les résultats arrivent dans `analyse\sorties\` : ouvre `rapport_etape4.md` (aperçu Markdown de VS Code : Ctrl+Maj+V) et les images `.png`.
 Ne regarde pas `parametres_simulation.json` ni `verite_terrain\` : on compare à l'étape 12.
+
+## Étape 5 : mesurer l'effet du programme de rappels (Python)
+
+```
+. .\scripts\env.ps1
+python analyse\etape5_rappels.py          # environ 20 secondes
+```
+Résultats dans `analyse\sorties\` : ouvre `rapport_etape5.md` (aperçu : Ctrl+Maj+V) et les images `q3_*.png`, `q4_*.png`.
+Idée : Nord n'a jamais eu de rappels, il sert de témoin. Effet = évolution de la clinique avec rappels moins évolution de Nord (différence-de-différences).
+Toujours pas de `verite_terrain\` avant l'étape 12.
