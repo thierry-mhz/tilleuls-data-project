@@ -1,0 +1,36 @@
+version: 2
+
+seeds:
+  - name: evenements_valides
+    description: >
+      Liste des événements atypiques VALIDÉS par le consultant (une ligne = un événement).
+      clinique = nom exact de la clinique, ou TOUTES. id_medecin vide = toute la clinique.
+      traitement_kpi = GARDER_ET_ANNOTER (reste dans les KPI, marqué) ou EXCLURE_DES_KPI (retiré de kpi_mensuel_hors_evenements).
+      La valeur de départ A_DECIDER fait volontairement échouer le test : il faut trancher avant d'avancer.
+    config:
+      schema: qualite
+      column_types:
+        id_evenement: varchar
+        clinique: varchar
+        id_medecin: varchar
+        date_debut: date
+        date_fin: date
+        cause: varchar
+        traitement_kpi: varchar
+    columns:
+      - name: id_evenement
+        data_tests: [unique, not_null]
+      - name: clinique
+        data_tests: [not_null]
+      - name: date_debut
+        data_tests: [not_null]
+      - name: date_fin
+        data_tests: [not_null]
+      - name: cause
+        data_tests: [not_null]
+      - name: traitement_kpi
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [GARDER_ET_ANNOTER, EXCLURE_DES_KPI]

@@ -8,6 +8,11 @@ remplaces as (
     select distinct id_rdv_remplace as id_rendez_vous
     from r
     where id_rdv_remplace is not null
+),
+
+ev as (
+    -- événements validés (seeds/evenements_valides.csv) qui touchent ce rendez-vous
+    {{ evenements_par_cle('r', 'id_rendez_vous', 'b.date_heure_rendez_vous::date') }}
 )
 
 select
@@ -61,10 +66,14 @@ select
         else 'AVANT_DEBUT'
     end                                                                as periode_programme_rappels,
 
+    ev.evenements,
+    coalesce(ev.est_a_exclure_des_kpi, 0)                              as est_a_exclure_des_kpi,
+
     s.tarif_moyen_hypothese_eur,
     case when r.statut in ('ABSENT', 'ANNULE_PATIENT_TARDIF') and rp.id_rendez_vous is null
          then s.tarif_moyen_hypothese_eur else 0 end                   as recette_perdue_nette_eur
 from r
 left join remplaces rp on rp.id_rendez_vous = r.id_rendez_vous
+left join ev on ev.id_rendez_vous = r.id_rendez_vous
 left join {{ ref('dim_clinique') }} c on c.clinique = r.clinique
 left join {{ ref('dim_specialite') }} s on s.specialite = r.specialite

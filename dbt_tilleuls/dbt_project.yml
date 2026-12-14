@@ -23,3 +23,7 @@ models:
     controles:
       +schema: qualite
       +materialized: view
+
+seeds:
+  tilleuls:
+    +schema: qualite

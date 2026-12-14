@@ -115,3 +115,25 @@ python analyse\etape5_rappels.py          # environ 20 secondes
 Résultats dans `analyse\sorties\` : ouvre `rapport_etape5.md` (aperçu : Ctrl+Maj+V) et les images `q3_*.png`, `q4_*.png`.
 Idée : Nord n'a jamais eu de rappels, il sert de témoin. Effet = évolution de la clinique avec rappels moins évolution de Nord (différence-de-différences).
 Toujours pas de `verite_terrain\` avant l'étape 12.
+
+
+## Étape 6 : jours et périodes atypiques, et décision sur les KPI (dbt + Python)
+
+```
+. .\scripts\env.ps1
+python analyse\etape6_evenements.py       # environ 15 secondes
+```
+Ouvre `analyse\sorties\rapport_etape6.md` et les images `q5_*.png`. Le script **détecte** des épisodes ; **toi** tu décides.
+
+1. Pour chaque épisode, écris dans `analyse\conclusions_etape6.md` : quoi, quand, combien, cause **à confirmer** (jamais affirmée), et ton choix (garder ou exclure des KPI) avec la raison.
+2. Recopie les épisodes que tu retiens dans `dbt_tilleuls\seeds\evenements_valides.csv` (modèle : `analyse\sorties\q5_episodes_candidats.csv`). Remplace `A_DECIDER` par `GARDER_ET_ANNOTER` ou `EXCLURE_DES_KPI`.
+   Tant qu'il reste `A_DECIDER`, `dbt build` s'arrête exprès : c'est le garde-fou pour t'obliger à trancher.
+3. Puis :
+```
+cd dbt_tilleuls
+dbt build
+cd ..
+```
+4. Compare dans pgAdmin : `marts.kpi_mensuel` (tout) et `marts.kpi_mensuel_hors_evenements` (sans les événements exclus).
+
+Le fichier livré est volontairement **vide** (juste l'en-tête) : `dbt build` passe tel quel, sans événement.

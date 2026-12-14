@@ -58,3 +58,13 @@ models:
         data_tests: [unique, not_null]
   - name: kpi_mensuel
     description: "KPI par mois x clinique x spécialité (source des visuels Power BI et des contrôles)."
+  - name: dim_evenement
+    description: "Événements atypiques validés (issus du seed evenements_valides), TOUTES développé par clinique."
+    columns:
+      - name: traitement_kpi
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [GARDER_ET_ANNOTER, EXCLURE_DES_KPI]
+  - name: kpi_mensuel_hors_evenements
+    description: "Même grain et mêmes formules que kpi_mensuel, sans les événements marqués EXCLURE_DES_KPI."
